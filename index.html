@@ -4,74 +4,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b14">
-<title>GameHub | Gaming Network</title>
+<meta name="theme-color" content="#080b14">
+<title>GameHub — Игровой мир</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--cyan:#00eaff;--purple:#8b5cf6;--bg:#070b14;--card:#101827}
-body{background:var(--bg);color:#f4f7ff;font-family:Arial,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 80% 10%,#073b5066,transparent 35%),radial-gradient(circle at 10% 60%,#41166b33,transparent 35%);pointer-events:none}
-.container{max-width:1100px;width:90%;margin:auto;position:relative}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--cyan)}
-nav a{color:#aab5c8;text-decoration:none;margin-left:22px;font-size:13px}
-nav a:hover{color:var(--cyan)}
-.hero{padding:85px 0 65px}
-.label{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,82px);line-height:1;margin:20px 0;letter-spacing:-3px}
-h1 span{color:var(--cyan);text-shadow:0 0 25px #00eaff55}
-.hero p{color:#8997ad;line-height:1.8;max-width:520px;font-size:15px}
-.button{display:inline-block;margin-top:27px;padding:14px 23px;background:var(--cyan);color:#061018;text-decoration:none;font-weight:bold;border-radius:5px;box-shadow:0 0 25px #00eaff33}
-h2{font-size:24px;margin-bottom:22px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.game{background:linear-gradient(145deg,#172438,#0d1420);border:1px solid #26364c;border-radius:12px;padding:25px;min-height:190px;transition:.25s}
-.game:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 8px 35px #00eaff15}
-.game small{color:var(--cyan);letter-spacing:2px;font-size:10px}
-.game h3{font-size:25px;margin:25px 0 10px}
-.game p{color:#8997ad;font-size:13px;line-height:1.6}
-section{margin-bottom:65px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.panel{background:var(--card);border:1px solid #26364c;border-radius:12px;padding:25px}
-.panel p{color:#8997ad;line-height:1.8;font-size:14px;margin-top:12px}
-footer{border-top:1px solid #ffffff15;padding:25px 0;color:#68758b;font-size:11px;display:flex;justify-content:space-between}
-@media(max-width:700px){nav{display:none}.games{grid-template-columns:1fr}.about{grid-template-columns:1fr}.hero{padding:65px 0 50px}footer{gap:12px;flex-direction:column}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b14;color:#f5f7ff;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(ellipse at 20% 0%,#15345a55,transparent 45%),radial-gradient(ellipse at 90% 35%,#40216a33,transparent 40%);
+}
+header{padding:26px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px}
+.logo span{color:#65caff}
+.tag{font-size:11px;color:#8fa2bf;letter-spacing:2px;margin-top:4px}
+.glass{
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ border:1px solid #ffffff17;
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border-radius:25px;box-shadow:0 12px 40px #0004;
+}
+main{max-width:850px;margin:auto;padding:12px 18px 50px}
+.hero{padding:27px 23px;margin:14px 0 25px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#238dff35;filter:blur(55px);right:-50px;top:-45px}
+.eyebrow{color:#6ecbff;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font-size:34px;line-height:1.1;letter-spacing:-1.5px;margin:13px 0}
+.hero p{color:#aab8ce;line-height:1.6;font-size:14px;max-width:390px}
+.search{width:100%;padding:16px 18px;border-radius:18px;border:1px solid #ffffff18;background:#ffffff0b;color:white;font-size:15px;outline:none;margin:0 0 25px}
+.search:focus{border-color:#55bfff88}
+.section-title{font-size:20px;font-weight:750;margin:24px 2px 14px;letter-spacing:-.5px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{padding:17px;min-height:145px;cursor:pointer;transition:.2s}
+.game:active{transform:scale(.97)}
+.icon{font-size:30px;margin-bottom:14px}
+.game h3{margin:0 0 6px;font-size:16px}
+.game p{margin:0;color:#93a2ba;font-size:12px}
+.game small{display:inline-block;margin-top:12px;color:#72caff;font-size:11px}
+.quick{padding:18px;margin-top:24px}
+.quick-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff12}
+.quick-row:last-child{border:0}
+.quick-row span{color:#a8b6ca;font-size:13px}
+.quick-row b{font-size:13px}
+footer{text-align:center;color:#61718a;font-size:11px;padding:30px 0 10px}
+button{font:inherit}
+@media(min-width:650px){.hero{padding:40px}.games{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:44px}}
 </style>
 </head>
 <body>
-<div class="container">
 <header>
-<div class="logo">GAME<span>HUB</span></div>
-<nav>
-<a href="#">Главная</a>
-<a href="#games">Игры</a>
-<a href="#about">О проекте</a>
-</nav>
+ <div><div class="logo">Game<span>Hub</span></div><div class="tag">YOUR GAMING SPACE</div></div>
+ <div style="font-size:25px">🎮</div>
 </header>
 <main>
-<div class="hero">
-<div class="label">YOUR GAMING UNIVERSE</div>
-<h1>PLAY.<br><span>WIN.</span><br>REPEAT.</h1>
-<p>Твоя игровая территория. Гайды, настройки, новости и всё самое интересное из мира игр в одном месте.</p>
-<a href="#games" class="button">ИССЛЕДОВАТЬ ИГРЫ ↗</a>
-</div>
-<section id="games">
-<h2>Выбери свою игру<span style="color:var(--cyan)">.</span></h2>
-<div class="games">
-<div class="game"><small>01 / FPS</small><h3>Standoff 2</h3><p>Сенса, прицелы, тактики и полезные гайды.</p></div>
-<div class="game"><small>02 / SANDBOX</small><h3>Minecraft</h3><p>Моды, миры, секреты и интересные сборки.</p></div>
-<div class="game"><small>03 / RACING</small><h3>Car Parking</h3><p>Машины, тюнинг и игровые секреты.</p></div>
-</div>
-</section>
-<section id="about">
-<h2>Добро пожаловать в GameHub</h2>
-<div class="about">
-<div class="panel"><div class="label">GAMING COMMUNITY</div><h3 style="margin-top:14px">Больше, чем просто игры</h3><p>GameHub объединяет игроков и полезную информацию. Здесь каждый найдёт что-то интересное для себя.</p></div>
-<div class="panel"><div class="label">SYSTEM STATUS</div><h3 style="margin-top:14px;color:#5cffb1">● ONLINE</h3><p>Версия сайта: 1.0<br>Платформа: GameHub Web<br>Стиль: Cyber Interface</p></div>
-</div>
-</section>
+ <section class="hero glass">
+  <div class="eyebrow">WELCOME TO GAMEHUB</div>
+  <h1>Твоя игровая<br>вселенная.</h1>
+  <p>Игры, полезные материалы, настройки и гайды. Всё самое нужное в одном месте.</p>
+ </section>
+ <input class="search" id="search" placeholder="⌕  Найти игру..." autocomplete="off">
+ <div class="section-title">Выбери игру</div>
+ <section class="games" id="games">
+  <article class="game glass" data-name="standoff 2" onclick="openGame('standoff')">
+   <div class="icon">🎯</div><h3>Standoff 2</h3><p>Шутер и тактика</p><small>Открыть раздел ↗</small>
+  </article>
+  <article class="game glass" data-name="minecraft" onclick="openGame('minecraft')">
+   <div class="icon">🧱</div><h3>Minecraft</h3><p>Выживание и творчество</p><small>Открыть раздел ↗</small>
+  </article>
+  <article class="game glass" data-name="car parking multiplayer 2" onclick="openGame('parking')">
+   <div class="icon">🏎️</div><h3>Car Parking 2</h3><p>Автомобили и тюнинг</p><small>Открыть раздел ↗</small>
+  </article>
+ </section>
+ <section class="quick glass">
+  <div class="section-title" style="margin-top:0">GameHub</div>
+  <div class="quick-row"><b>Игровой портал</b><span>Версия 1.0</span></div>
+  <div class="quick-row"><b>Дизайн</b><span>Liquid Glass</span></div>
+  <div class="quick-row"><b>Устройство</b><span>iPhone Ready</span></div>
+ </section>
+ <footer>GAMEHUB © 2026 · MADE FOR GAMERS</footer>
 </main>
-<footer><span>© 2026 GAMEHUB</span><span>MADE FOR GAMERS</span></footer>
-</div>
+<script>
+document.getElementById('search').addEventListener('input',function(){
+ const q=this.value.toLowerCase().trim();
+ document.querySelectorAll('.game').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'block':'none';
+ });
+});
+function openGame(game){
+ const pages={
+  standoff:'standoff.html',
+  minecraft:'minecraft.html',
+  parking:'parking.html'
+ };
+ location.href=pages[game];
+}
+</script>
 </body>
 </html>
