@@ -4,230 +4,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>GameHub — Gaming Universe</title>
+<title>GameHub</title>
 <style>
-:root{
- --bg:#080b14;--text:#f5f7ff;--muted:#9aaac2;
- --glass:#ffffff0d;--border:#ffffff18;
- --accent:#67c8ff;--shadow:#0005;
+:root {
+  color-scheme:dark;--bg:#08090d;--card:#151720;--text:#f5f5fa;
+  --muted:#9295a5;--accent:#8b7cff;--border:#292b38;
 }
-body.light{
- --bg:#edf2fa;--text:#172033;--muted:#64748b;
- --glass:#ffffffa8;--border:#ffffff;
- --accent:#087bd5;--shadow:#8195b533;
+* {box-sizing:border-box}
+body {
+  margin:0;padding:22px 16px 45px;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- min-height:100vh;transition:.3s;
- background-image:radial-gradient(ellipse at 15% 0%,#15528b55,transparent 45%),radial-gradient(ellipse at 90% 30%,#522b7950,transparent 40%);
+header,main,footer {max-width:850px;margin:auto}
+header {display:flex;justify-content:space-between;align-items:center;margin-bottom:45px}
+.logo {font-size:23px;font-weight:850;letter-spacing:-1px}
+.logo span {color:var(--accent)}
+button {font:inherit;cursor:pointer}
+.theme {
+  background:var(--card);color:var(--text);border:1px solid var(--border);
+  border-radius:14px;padding:11px 14px
 }
-body.light{background-image:radial-gradient(ellipse at 15% 0%,#b9dcff,transparent 45%)}
-header{
- max-width:900px;margin:auto;padding:25px 20px;
- display:flex;justify-content:space-between;align-items:center;
+.hero {
+  padding:30px 23px;border:1px solid var(--border);border-radius:27px;
+  background:linear-gradient(135deg,#201b3c,#11131d 70%);
+  margin-bottom:27px
 }
-.logo{font-size:27px;font-weight:850;letter-spacing:-1.5px}
-.logo span{color:var(--accent)}
-.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
-.actions{display:flex;gap:9px}
-.action{
- width:43px;height:43px;border-radius:50%;
- border:1px solid var(--border);background:var(--glass);
- color:var(--text);font-size:18px;cursor:pointer;
- backdrop-filter:blur(20px);
+.hero-label {font-size:12px;color:#b5aaff;font-weight:800;letter-spacing:1.5px}
+h1 {font-size:clamp(35px,8vw,53px);letter-spacing:-2px;line-height:1.05;margin:14px 0}
+.hero p {color:#b6b5c5;line-height:1.6;margin-bottom:22px}
+.primary {
+  display:inline-block;text-decoration:none;color:white;background:var(--accent);
+  border-radius:15px;padding:13px 18px;font-weight:700
 }
-main{max-width:900px;margin:auto;padding:8px 18px 45px}
-.glass{
- background:var(--glass);border:1px solid var(--border);
- backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
- border-radius:26px;box-shadow:0 15px 40px var(--shadow);
+.section-title {font-size:21px;letter-spacing:-.5px;margin:30px 0 15px}
+.search {
+  width:100%;padding:16px;border-radius:17px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);outline:none;margin-bottom:17px;font-size:15px
 }
-.hero{padding:32px 25px;margin:12px 0 22px;position:relative;overflow:hidden}
-.hero:after{
- content:"";position:absolute;width:190px;height:190px;
- border-radius:50%;background:#168fff45;filter:blur(65px);
- right:-50px;top:-60px;pointer-events:none;
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game {
+  display:block;text-decoration:none;color:var(--text);background:var(--card);
+  border:1px solid var(--border);border-radius:22px;padding:20px;min-height:155px;
+  transition:transform .2s,border-color .2s
 }
-.eyebrow{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:750}
-h1{font-size:38px;line-height:1.08;letter-spacing:-2px;margin:15px 0}
-.hero p{color:var(--muted);font-size:14px;line-height:1.65;max-width:390px}
-.search{
- width:100%;padding:17px 19px;border-radius:19px;
- border:1px solid var(--border);background:var(--glass);
- color:var(--text);font-size:15px;outline:none;
- backdrop-filter:blur(20px);margin-bottom:22px;
+.game:active {transform:scale(.97)}
+.game:hover {border-color:var(--accent)}
+.emoji {font-size:30px}
+.game h3 {font-size:19px;margin:13px 0 7px}
+.game p {font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.arrow {color:var(--accent);display:block;margin-top:15px;font-size:13px}
+.guide-banner {
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:21px;background:var(--card);border:1px solid var(--border);
+  border-radius:22px;text-decoration:none;color:var(--text)
 }
-.search:focus{border-color:var(--accent)}
-.search::placeholder{color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 14px}
-.section-title{font-size:20px;font-weight:800;letter-spacing:-.5px}
-.small{font-size:12px;color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.game{
- padding:18px;min-height:155px;cursor:pointer;
- transition:transform .2s,border-color .2s;position:relative;
+.guide-banner strong {font-size:17px}
+.guide-banner p {font-size:13px;color:var(--muted);margin:7px 0 0}
+.guide-banner .arrow {margin:0;font-size:22px}
+footer {margin-top:35px;color:var(--muted);font-size:12px}
+body.light {
+  color-scheme:light;--bg:#f2f3f8;--card:#fff;--text:#171823;
+  --muted:#707384;--border:#e1e2eb
 }
-.game:active{transform:scale(.96)}
-.game-icon{font-size:34px;margin-bottom:17px}
-.game h3{font-size:16px;margin:0 0 6px}
-.game p{font-size:12px;color:var(--muted);margin:0}
-.open{display:block;color:var(--accent);font-size:11px;margin-top:14px}
-.favorite{
- position:absolute;right:13px;top:13px;
- border:0;background:transparent;color:var(--muted);
- font-size:20px;cursor:pointer;padding:4px;
-}
-.favorite.active{color:#ff6685}
-.empty{
- display:none;text-align:center;padding:25px;
- color:var(--muted);font-size:13px;
-}
-.info{padding:20px;margin-top:25px}
-.info-row{
- display:flex;justify-content:space-between;gap:10px;
- padding:14px 0;border-bottom:1px solid var(--border);
- font-size:13px;
-}
-.info-row:last-child{border:0}
-.info-row span{color:var(--muted)}
-footer{text-align:center;padding:28px 0 10px;color:var(--muted);font-size:11px}
-@media(min-width:650px){
- .games{grid-template-columns:repeat(3,minmax(0,1fr))}
- h1{font-size:48px}
- .hero{padding:42px}
+@media(max-width:480px) {
+  .grid {grid-template-columns:1fr}
+  header {margin-bottom:30px}
 }
 </style>
 </head>
 <body>
 <header>
- <div>
   <div class="logo">Game<span>Hub</span></div>
-  <div class="tag">YOUR GAMING UNIVERSE</div>
- </div>
- <div class="actions">
-  <button class="action" id="themeBtn" aria-label="Сменить тему">☀️</button>
- </div>
+  <button class="theme" id="theme">☀️ / 🌙</button>
 </header>
 
 <main>
- <section class="hero glass">
-  <div class="eyebrow">WELCOME TO GAMEHUB</div>
-  <h1>Твоя игровая<br>вселенная.</h1>
-  <p>Игры, настройки, полезные гайды и игровые открытия. Всё в одном месте.</p>
- </section>
+  <section class="hero">
+    <div class="hero-label">YOUR GAMING SPACE</div>
+    <h1>Играй.<br>Исследуй.<br>Побеждай.</h1>
+    <p>Твоя игровая платформа с гайдами, полезной информацией и подборками.</p>
+    <a class="primary" href="guides.html">Открыть гайды →</a>
+  </section>
 
- <input class="search" id="search" placeholder="⌕  Найти игру..." autocomplete="off">
+  <h2 class="section-title">Игры</h2>
+  <input class="search" id="search" placeholder="⌕  Найти игру...">
 
- <div class="section-head">
-  <div class="section-title">Игры</div>
-  <div class="small" id="gameCount">3 игры</div>
- </div>
+  <div class="grid" id="games">
+    <a class="game" data-search="standoff 2 со2 шутер" href="standoff.html">
+      <div class="emoji">🎯</div>
+      <h3>Standoff 2</h3>
+      <p>Настройки, советы и полезные материалы.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+    <a class="game" data-search="minecraft майнкрафт выживание" href="minecraft.html">
+      <div class="emoji">⛏️</div>
+      <h3>Minecraft</h3>
+      <p>Выживание, строительство и исследования.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+    <a class="game" data-search="car parking 2 машины парковка" href="parking.html">
+      <div class="emoji">🏎️</div>
+      <h3>Car Parking 2</h3>
+      <p>Автомобили, тюнинг и игровой прогресс.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+  </div>
 
- <section class="games" id="games">
-  <article class="game glass" data-name="standoff 2 стендофф">
-   <button class="favorite" data-id="standoff" aria-label="В избранное">♡</button>
-   <div class="game-icon">🎯</div>
-   <h3>Standoff 2</h3>
-   <p>Тактика и командная игра</p>
-   <span class="open">Открыть раздел ↗</span>
-  </article>
-
-  <article class="game glass" data-name="minecraft майнкрафт">
-   <button class="favorite" data-id="minecraft" aria-label="В избранное">♡</button>
-   <div class="game-icon">🧱</div>
-   <h3>Minecraft</h3>
-   <p>Выживание и творчество</p>
-   <span class="open">Открыть раздел ↗</span>
-  </article>
-
-  <article class="game glass" data-name="car parking multiplayer 2 кар паркинг">
-   <button class="favorite" data-id="parking" aria-label="В избранное">♡</button>
-   <div class="game-icon">🏎️</div>
-   <h3>Car Parking 2</h3>
-   <p>Автомобили и тюнинг</p>
-   <span class="open">Открыть раздел ↗</span>
-  </article>
- </section>
-
- <div class="empty glass" id="empty">Ничего не найдено 🔎</div>
-
- <section class="info glass">
-  <div class="section-title">О GameHub</div>
-  <div class="info-row"><b>Платформа</b><span>Gaming Portal</span></div>
-  <div class="info-row"><b>Интерфейс</b><span>Liquid Glass</span></div>
-  <div class="info-row"><b>Версия</b><span>1.0</span></div>
- </section>
-
- <footer>GAMEHUB © 2026<br>MADE FOR GAMERS</footer>
+  <h2 class="section-title">Библиотека</h2>
+  <a class="guide-banner" href="guides.html">
+    <div>
+      <strong>Все игровые гайды</strong>
+      <p>Инструкции и советы в одном месте</p>
+    </div>
+    <span class="arrow">→</span>
+  </a>
 </main>
 
+<footer>GAMEHUB · Игровая платформа</footer>
+
 <script>
-const cards=[...document.querySelectorAll('.game')];
-const search=document.getElementById('search');
-const count=document.getElementById('gameCount');
-const empty=document.getElementById('empty');
+const search = document.getElementById("search");
+const games = [...document.querySelectorAll(".game")];
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase().trim();
+  games.forEach(game => {
+    game.style.display = (game.innerText + " " + game.dataset.search).toLowerCase().includes(query) ? "block" : "none";
+  });
+});
 
-function updateSearch(){
- const q=search.value.toLowerCase().trim();
- let visible=0;
- cards.forEach(card=>{
-  const show=card.dataset.name.includes(q);
-  card.style.display=show?'block':'none';
-  if(show)visible++;
- });
- count.textContent=visible+' игры';
- empty.style.display=visible?'none':'block';
-}
-search.addEventListener('input',updateSearch);
-
-const pages={
- standoff:'standoff.html',
- minecraft:'minecraft.html',
- parking:'parking.html'
+if (localStorage.getItem("gh-theme") === "light") document.body.classList.add("light");
+document.getElementById("theme").onclick = () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("gh-theme", document.body.classList.contains("light") ? "light" : "dark");
 };
-
-cards.forEach(card=>{
- card.addEventListener('click',()=>{
-  const id=card.querySelector('.favorite').dataset.id;
-  location.href=pages[id];
- });
-});
-
-let favorites=JSON.parse(localStorage.getItem('gh-favorites')||'[]');
-
-function renderFavorites(){
- document.querySelectorAll('.favorite').forEach(btn=>{
-  const active=favorites.includes(btn.dataset.id);
-  btn.classList.toggle('active',active);
-  btn.textContent=active?'♥':'♡';
- });
-}
-document.querySelectorAll('.favorite').forEach(btn=>{
- btn.addEventListener('click',e=>{
-  e.stopPropagation();
-  const id=btn.dataset.id;
-  favorites=favorites.includes(id)
-   ?favorites.filter(x=>x!==id)
-   :[...favorites,id];
-  localStorage.setItem('gh-favorites',JSON.stringify(favorites));
-  renderFavorites();
- });
-});
-renderFavorites();
-
-const themeBtn=document.getElementById('themeBtn');
-function setTheme(theme){
- document.body.classList.toggle('light',theme==='light');
- themeBtn.textContent=theme==='light'?'🌙':'☀️';
- localStorage.setItem('gh-theme',theme);
-}
-themeBtn.addEventListener('click',()=>{
- setTheme(document.body.classList.contains('light')?'dark':'light');
-});
-setTheme(localStorage.getItem('gh-theme')||'dark');
 </script>
 </body>
 </html>
