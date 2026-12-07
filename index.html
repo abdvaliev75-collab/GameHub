@@ -3,72 +3,187 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080910">
 <title>GameHub</title>
 <style>
 :root {
-  color-scheme:dark;--bg:#08090d;--card:#151720;--text:#f5f5fa;
-  --muted:#9295a5;--accent:#8b7cff;--border:#292b38;
+  --bg:#080910;
+  --text:#f8f8ff;
+  --muted:#a4a5b8;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.13);
+  --accent:#a18aff;
 }
 * {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin:0;padding:22px 16px 45px;background:var(--bg);color:var(--text);
+  margin:0;
+  min-height:100vh;
+  padding:20px 17px calc(105px + env(safe-area-inset-bottom));
+  color:var(--text);
+  background:var(--bg);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-x:hidden;
 }
-header,main,footer {max-width:850px;margin:auto}
-header {display:flex;justify-content:space-between;align-items:center;margin-bottom:45px}
-.logo {font-size:23px;font-weight:850;letter-spacing:-1px}
+body:before,body:after {
+  content:"";
+  position:fixed;
+  width:270px;height:270px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.28;
+  pointer-events:none;
+  z-index:-1;
+  animation:float 12s ease-in-out infinite alternate;
+}
+body:before {background:#7655ff;top:5%;left:-130px}
+body:after {background:#176cbd;right:-150px;top:48%;animation-delay:-5s}
+@keyframes float {
+  from {transform:translate(0,0) scale(1)}
+  to {transform:translate(65px,55px) scale(1.35)}
+}
+header,main {max-width:850px;margin:auto}
+header {
+  height:55px;display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:35px;
+  animation:appear .7s ease both;
+}
+.logo {font-size:24px;font-weight:850;letter-spacing:-1.3px}
 .logo span {color:var(--accent)}
-button {font:inherit;cursor:pointer}
+.glass {
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 35px rgba(0,0,0,.16);
+}
 .theme {
-  background:var(--card);color:var(--text);border:1px solid var(--border);
-  border-radius:14px;padding:11px 14px
+  color:white;background:var(--glass);border:1px solid var(--border);
+  border-radius:50px;padding:11px 15px;font-size:15px;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
 .hero {
-  padding:30px 23px;border:1px solid var(--border);border-radius:27px;
-  background:linear-gradient(135deg,#201b3c,#11131d 70%);
-  margin-bottom:27px
+  position:relative;overflow:hidden;border-radius:30px;
+  padding:30px 24px 27px;
+  background:linear-gradient(135deg,rgba(130,98,255,.28),rgba(30,35,65,.35));
+  animation:appear .8s .1s ease both;
 }
-.hero-label {font-size:12px;color:#b5aaff;font-weight:800;letter-spacing:1.5px}
-h1 {font-size:clamp(35px,8vw,53px);letter-spacing:-2px;line-height:1.05;margin:14px 0}
-.hero p {color:#b6b5c5;line-height:1.6;margin-bottom:22px}
+.hero:after {
+  content:"";position:absolute;width:190px;height:190px;
+  border-radius:50%;right:-75px;top:-65px;
+  background:rgba(173,151,255,.3);filter:blur(35px);
+  animation:pulse 5s ease-in-out infinite alternate;
+}
+@keyframes pulse {to {transform:scale(1.4);opacity:.5}}
+.hero-label {
+  color:#c4b9ff;font-size:11px;font-weight:800;
+  letter-spacing:2px;position:relative;z-index:1;
+}
+h1 {
+  font-size:clamp(38px,9vw,58px);line-height:1.02;
+  letter-spacing:-2.8px;margin:18px 0 13px;
+  position:relative;z-index:1;
+}
+.hero p {
+  color:#c3c2d3;line-height:1.6;font-size:14px;
+  max-width:320px;position:relative;z-index:1;
+}
 .primary {
-  display:inline-block;text-decoration:none;color:white;background:var(--accent);
-  border-radius:15px;padding:13px 18px;font-weight:700
+  display:inline-block;text-decoration:none;color:white;
+  padding:14px 19px;border-radius:17px;
+  background:linear-gradient(135deg,#a58dff,#7359e8);
+  box-shadow:0 7px 25px rgba(130,100,255,.32);
+  font-weight:700;font-size:14px;margin-top:12px;
+  position:relative;z-index:1;
+  transition:transform .25s,box-shadow .25s;
 }
-.section-title {font-size:21px;letter-spacing:-.5px;margin:30px 0 15px}
+.primary:active {transform:scale(.94)}
+.section-title {
+  font-size:21px;letter-spacing:-.5px;margin:32px 0 15px;
+}
 .search {
-  width:100%;padding:16px;border-radius:17px;border:1px solid var(--border);
-  background:var(--card);color:var(--text);outline:none;margin-bottom:17px;font-size:15px
+  width:100%;padding:16px 18px;border-radius:18px;
+  color:white;background:var(--glass);
+  border:1px solid var(--border);outline:none;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  font-size:15px;margin-bottom:15px;
 }
+.search::placeholder {color:#a4a5b8}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .game {
-  display:block;text-decoration:none;color:var(--text);background:var(--card);
-  border:1px solid var(--border);border-radius:22px;padding:20px;min-height:155px;
-  transition:transform .2s,border-color .2s
+  display:block;position:relative;overflow:hidden;
+  text-decoration:none;color:white;padding:20px;
+  border-radius:23px;min-height:170px;
+  transition:transform .25s,border-color .25s,background .25s;
+  animation:appear .7s ease both;
 }
-.game:active {transform:scale(.97)}
-.game:hover {border-color:var(--accent)}
-.emoji {font-size:30px}
-.game h3 {font-size:19px;margin:13px 0 7px}
+.game:nth-child(2) {animation-delay:.12s}
+.game:nth-child(3) {animation-delay:.22s}
+.game:after {
+  content:"";position:absolute;top:-80%;left:-100%;
+  width:55%;height:260%;
+  transform:rotate(25deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
+  transition:left .7s;
+}
+.game:active {transform:scale(.96)}
+.game:active:after {left:150%}
+.emoji {font-size:31px}
+.game h3 {font-size:19px;margin:14px 0 7px}
 .game p {font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-.arrow {color:var(--accent);display:block;margin-top:15px;font-size:13px}
+.arrow {display:block;color:#b6a5ff;margin-top:15px;font-size:13px}
 .guide-banner {
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-  padding:21px;background:var(--card);border:1px solid var(--border);
-  border-radius:22px;text-decoration:none;color:var(--text)
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:21px;border-radius:22px;
+  text-decoration:none;color:white;transition:transform .2s;
 }
-.guide-banner strong {font-size:17px}
+.guide-banner:active {transform:scale(.97)}
+.guide-banner strong {font-size:16px}
 .guide-banner p {font-size:13px;color:var(--muted);margin:7px 0 0}
-.guide-banner .arrow {margin:0;font-size:22px}
-footer {margin-top:35px;color:var(--muted);font-size:12px}
-body.light {
-  color-scheme:light;--bg:#f2f3f8;--card:#fff;--text:#171823;
-  --muted:#707384;--border:#e1e2eb
+.guide-banner .arrow {font-size:23px;margin:0}
+footer {max-width:850px;margin:35px auto 0;color:var(--muted);font-size:12px}
+nav {
+  position:fixed;z-index:10;bottom:calc(14px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);
+  width:min(390px,calc(100% - 35px));
+  display:flex;justify-content:space-around;align-items:center;
+  padding:12px 9px;border-radius:25px;
+  background:rgba(30,30,43,.68);
+  border:1px solid rgba(255,255,255,.17);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:0 10px 40px rgba(0,0,0,.35);
 }
+nav a {
+  color:#c4c3d2;text-decoration:none;font-size:12px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  min-width:65px;transition:color .2s;
+}
+nav a:first-child {color:#b9a7ff}
+nav span {font-size:19px}
+@keyframes appear {
+  from {opacity:0;transform:translateY(18px)}
+  to {opacity:1;transform:translateY(0)}
+}
+body.light {
+  --bg:#e9eaf3;--text:#171823;--muted:#656779;
+  --glass:rgba(255,255,255,.55);--border:rgba(255,255,255,.75);
+}
+body.light .game,body.light .guide-banner {color:#171823}
+body.light .search {color:#171823}
+body.light .search::placeholder {color:#777}
+body.light nav {background:rgba(245,245,255,.78)}
+body.light nav a {color:#555}
+body.light nav a:first-child {color:#7258db}
+body.light .theme {color:#171823}
+body.light .hero p {color:#e1dcf8}
 @media(max-width:480px) {
   .grid {grid-template-columns:1fr}
-  header {margin-bottom:30px}
+  .game {min-height:145px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -79,10 +194,10 @@ body.light {
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero glass">
     <div class="hero-label">YOUR GAMING SPACE</div>
     <h1>Играй.<br>Исследуй.<br>Побеждай.</h1>
-    <p>Твоя игровая платформа с гайдами, полезной информацией и подборками.</p>
+    <p>Твоя игровая территория. Гайды, игры и полезные материалы в одном месте.</p>
     <a class="primary" href="guides.html">Открыть гайды →</a>
   </section>
 
@@ -90,19 +205,19 @@ body.light {
   <input class="search" id="search" placeholder="⌕  Найти игру...">
 
   <div class="grid" id="games">
-    <a class="game" data-search="standoff 2 со2 шутер" href="standoff.html">
+    <a class="game glass" data-search="standoff 2 со2 шутер" href="standoff.html">
       <div class="emoji">🎯</div>
       <h3>Standoff 2</h3>
       <p>Настройки, советы и полезные материалы.</p>
       <span class="arrow">Открыть →</span>
     </a>
-    <a class="game" data-search="minecraft майнкрафт выживание" href="minecraft.html">
+    <a class="game glass" data-search="minecraft майнкрафт выживание" href="minecraft.html">
       <div class="emoji">⛏️</div>
       <h3>Minecraft</h3>
       <p>Выживание, строительство и исследования.</p>
       <span class="arrow">Открыть →</span>
     </a>
-    <a class="game" data-search="car parking 2 машины парковка" href="parking.html">
+    <a class="game glass" data-search="car parking 2 машины парковка" href="parking.html">
       <div class="emoji">🏎️</div>
       <h3>Car Parking 2</h3>
       <p>Автомобили, тюнинг и игровой прогресс.</p>
@@ -111,7 +226,7 @@ body.light {
   </div>
 
   <h2 class="section-title">Библиотека</h2>
-  <a class="guide-banner" href="guides.html">
+  <a class="guide-banner glass" href="guides.html">
     <div>
       <strong>Все игровые гайды</strong>
       <p>Инструкции и советы в одном месте</p>
@@ -120,11 +235,18 @@ body.light {
   </a>
 </main>
 
-<footer>GAMEHUB · Игровая платформа</footer>
+<footer>GAMEHUB · GAMING PLATFORM</footer>
+
+<nav>
+  <a href="index.html"><span>⌂</span>Главная</a>
+  <a href="guides.html"><span>▤</span>Гайды</a>
+  <a href="standoff.html"><span>🎯</span>Игры</a>
+</nav>
 
 <script>
 const search = document.getElementById("search");
 const games = [...document.querySelectorAll(".game")];
+
 search.addEventListener("input", () => {
   const query = search.value.toLowerCase().trim();
   games.forEach(game => {
@@ -133,9 +255,10 @@ search.addEventListener("input", () => {
 });
 
 if (localStorage.getItem("gh-theme") === "light") document.body.classList.add("light");
+
 document.getElementById("theme").onclick = () => {
   document.body.classList.toggle("light");
-  localStorage.setItem("gh-theme", document.body.classList.contains("light") ? "light" : "dark");
+  localStorage.setItem("gh-theme",document.body.classList.contains("light") ? "light" : "dark");
 };
 </script>
 </body>
