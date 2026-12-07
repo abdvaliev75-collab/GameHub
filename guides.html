@@ -4,121 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>Гайды — GameHub</title>
+<title>GameHub | Гайды</title>
 <style>
-:root{--bg:#080b14;--text:#f5f7ff;--muted:#9aaac2;--glass:#ffffff0d;--border:#ffffff18;--accent:#68caff}
-body.light{--bg:#edf2fa;--text:#172033;--muted:#64748b;--glass:#ffffffb5;--border:#fff;--accent:#087bd5}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-image:radial-gradient(ellipse at 30% 0%,#17447766,transparent 55%)}
-header{max-width:850px;margin:auto;padding:25px 20px;display:flex;justify-content:space-between}
-.logo{font-size:24px;font-weight:850}.logo span{color:var(--accent)}
-button{cursor:pointer;color:var(--text)}
-#theme{background:var(--glass);border:1px solid var(--border);border-radius:50%;width:43px;height:43px;font-size:18px}
-main{max-width:850px;margin:auto;padding:10px 18px 45px}
-.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(25px);border-radius:24px}
-a{color:var(--accent);text-decoration:none}
-.back{font-size:13px;color:var(--muted)}
-.hero{padding:27px;margin:15px 0 20px}
-.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:750}
-h1{font-size:34px;letter-spacing:-1.5px;margin:12px 0}
-p{color:var(--muted);font-size:14px;line-height:1.6}
-.search{width:100%;padding:16px;border-radius:17px;background:var(--glass);border:1px solid var(--border);color:var(--text);font-size:15px;outline:none}
-.filters{display:flex;gap:9px;overflow-x:auto;padding:17px 0}
-.filter{white-space:nowrap;padding:10px 16px;border-radius:30px;border:1px solid var(--border);background:var(--glass);font-size:12px}
-.filter.active{background:var(--accent);color:#07111e;border-color:var(--accent)}
-.article{padding:19px;margin-bottom:12px;cursor:pointer;transition:.2s}
-.article:active{transform:scale(.98)}
-.article h3{margin:0 0 7px;font-size:16px}
-.article p{margin:0;font-size:13px}
-.meta{font-size:10px;color:var(--accent);margin-bottom:10px}
-.empty{text-align:center;padding:25px;color:var(--muted);display:none}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+:root {
+  color-scheme:dark; --bg:#08090d; --card:#151720;
+  --text:#f5f5fa; --muted:#9295a5; --accent:#8b7cff;
+  --border:#292b38;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; padding:22px 16px 50px; background:var(--bg);
+  color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header,main {max-width:850px;margin:auto}
+header {display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo {font-size:22px;font-weight:850;letter-spacing:-1px}
+.logo span {color:var(--accent)}
+button,input {font:inherit}
+button {
+  color:var(--text);background:var(--card);border:1px solid var(--border);
+  padding:11px 14px;border-radius:14px;cursor:pointer
+}
+.back {color:var(--muted);text-decoration:none;font-size:14px}
+h1 {font-size:36px;letter-spacing:-1.5px;margin:17px 0 8px}
+.sub {color:var(--muted);margin-bottom:25px}
+.search {
+  width:100%;padding:16px;border-radius:17px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);outline:none;margin-bottom:17px
+}
+.filters {display:flex;gap:8px;overflow-x:auto;padding-bottom:17px}
+.filters button.active {background:var(--accent);border-color:var(--accent);color:white}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.article {
+  display:block;text-decoration:none;color:var(--text);
+  background:var(--card);border:1px solid var(--border);
+  border-radius:21px;padding:19px;min-height:155px;
+  transition:transform .2s,border-color .2s
+}
+.article:active {transform:scale(.97)}
+.article:hover {border-color:var(--accent)}
+.tag {font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1px}
+.article h2 {font-size:18px;line-height:1.3;margin:13px 0 8px}
+.article p {font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.arrow {display:block;margin-top:16px;color:var(--accent)}
+.empty {display:none;color:var(--muted);padding:30px;text-align:center}
+footer {max-width:850px;margin:35px auto 0;color:var(--muted);font-size:12px}
+body.light {
+  color-scheme:light;--bg:#f2f3f8;--card:#fff;--text:#171823;
+  --muted:#707384;--border:#e1e2eb
+}
+@media(max-width:480px) {
+  .grid {grid-template-columns:1fr}
+  h1 {font-size:32px}
+}
 </style>
 </head>
 <body>
 <header>
- <div><div class="logo">Game<span>Hub</span></div><div style="font-size:10px;color:var(--muted);letter-spacing:2px">GUIDE CENTER</div></div>
- <button id="theme">☀️</button>
+  <div class="logo">Game<span>Hub</span></div>
+  <button id="theme">☀️ / 🌙</button>
 </header>
+
 <main>
- <a class="back" href="index.html">← На главную</a>
- <section class="hero glass">
-  <div class="eyebrow">GAMEHUB LIBRARY</div>
-  <h1>База знаний.</h1>
-  <p>Полезные материалы, советы и игровые руководства.</p>
- </section>
+  <a class="back" href="index.html">← На главную</a>
+  <h1>Библиотека гайдов</h1>
+  <p class="sub">Полезные инструкции для твоих любимых игр.</p>
 
- <input id="search" class="search" placeholder="⌕  Поиск по гайдам...">
+  <input class="search" id="search" placeholder="⌕  Найти гайд...">
 
- <div class="filters">
-  <button class="filter active" data-filter="all">Все</button>
-  <button class="filter" data-filter="standoff">Standoff 2</button>
-  <button class="filter" data-filter="minecraft">Minecraft</button>
-  <button class="filter" data-filter="parking">Car Parking 2</button>
- </div>
+  <div class="filters">
+    <button class="active" data-filter="all">Все</button>
+    <button data-filter="standoff">Standoff 2</button>
+    <button data-filter="minecraft">Minecraft</button>
+    <button data-filter="parking">Car Parking 2</button>
+  </div>
 
- <section id="articles">
-  <article class="article glass" data-game="standoff" data-title="standoff 2 чувствительность настройки сенса">
-   <div class="meta">STANDOFF 2 · НАСТРОЙКИ</div>
-   <h3>Как подобрать чувствительность</h3>
-   <p>Разбираемся, как настроить управление под свой стиль игры.</p>
-  </article>
-  <article class="article glass" data-game="standoff" data-title="standoff 2 прицел настройка">
-   <div class="meta">STANDOFF 2 · ПРИЦЕЛ</div>
-   <h3>Настройка прицела</h3>
-   <p>Основные параметры прицела и их назначение.</p>
-  </article>
-  <article class="article glass" data-game="minecraft" data-title="minecraft выживание начало">
-   <div class="meta">MINECRAFT · ВЫЖИВАНИЕ</div>
-   <h3>Первые шаги в выживании</h3>
-   <p>Основные задачи для начала нового мира.</p>
-  </article>
-  <article class="article glass" data-game="minecraft" data-title="minecraft строительство дом">
-   <div class="meta">MINECRAFT · СТРОИТЕЛЬСТВО</div>
-   <h3>Идеи для первого дома</h3>
-   <p>Как спланировать удобную базу.</p>
-  </article>
-  <article class="article glass" data-game="parking" data-title="car parking multiplayer 2 тюнинг">
-   <div class="meta">CAR PARKING 2 · ТЮНИНГ</div>
-   <h3>Основы автомобильного тюнинга</h3>
-   <p>Разбираемся в настройках автомобиля.</p>
-  </article>
-  <article class="article glass" data-game="parking" data-title="car parking multiplayer 2 заработок">
-   <div class="meta">CAR PARKING 2 · ЭКОНОМИКА</div>
-   <h3>Как планировать заработок</h3>
-   <p>Как разумно распоряжаться игровой валютой.</p>
-  </article>
- </section>
- <div id="empty" class="empty glass">Ничего не найдено 🔎</div>
- <footer>GAMEHUB © 2026</footer>
+  <div class="grid" id="grid">
+    <a class="article" data-game="standoff" data-search="сенса чувствительность настройки" href="article.html?id=sensitivity">
+      <span class="tag">STANDOFF 2</span>
+      <h2>Как настроить сенсу</h2>
+      <p>Чувствительность и управление.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+    <a class="article" data-game="standoff" data-search="прицел настройки crosshair" href="article.html?id=crosshair">
+      <span class="tag">STANDOFF 2</span>
+      <h2>Настройка прицела</h2>
+      <p>Подбери удобный прицел.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+    <a class="article" data-game="minecraft" data-search="выживание начало ресурсы" href="article.html?id=survival">
+      <span class="tag">MINECRAFT</span>
+      <h2>Выживание с нуля</h2>
+      <p>Первые шаги в новом мире.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+    <a class="article" data-game="minecraft" data-search="дом строительство постройка" href="article.html?id=house">
+      <span class="tag">MINECRAFT</span>
+      <h2>Первый красивый дом</h2>
+      <p>Построй уютную базу.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+    <a class="article" data-game="parking" data-search="машина тюнинг настройка" href="article.html?id=tuning">
+      <span class="tag">CAR PARKING 2</span>
+      <h2>Настройка автомобиля</h2>
+      <p>Основы настройки машины.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+    <a class="article" data-game="parking" data-search="деньги заработок без доната" href="article.html?id=money">
+      <span class="tag">CAR PARKING 2</span>
+      <h2>Как заработать деньги</h2>
+      <p>Развивайся без доната.</p>
+      <span class="arrow">Читать гайд →</span>
+    </a>
+  </div>
+  <div class="empty" id="empty">Ничего не найдено.</div>
 </main>
+
+<footer>GAMEHUB · Игровая библиотека</footer>
+
 <script>
-const search=document.getElementById('search');
-const articles=[...document.querySelectorAll('.article')];
-const filters=[...document.querySelectorAll('.filter')];
-let active='all';
-function update(){
- let count=0;
- articles.forEach(a=>{
-  const matchGame=active==='all'||a.dataset.game===active;
-  const matchText=(a.dataset.title+' '+a.innerText).toLowerCase().includes(search.value.toLowerCase());
-  const show=matchGame&&matchText;
-  a.style.display=show?'block':'none';
-  if(show)count++;
- });
- document.getElementById('empty').style.display=count?'none':'block';
+const cards = [...document.querySelectorAll(".article")];
+const search = document.getElementById("search");
+const buttons = [...document.querySelectorAll(".filters button")];
+let filter = "all";
+
+function update() {
+  const query = search.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const matchesGame = filter === "all" || card.dataset.game === filter;
+    const matchesSearch = (card.innerText + " " + card.dataset.search).toLowerCase().includes(query);
+    card.style.display = matchesGame && matchesSearch ? "block" : "none";
+    if (matchesGame && matchesSearch) visible++;
+  });
+  document.getElementById("empty").style.display = visible ? "none" : "block";
 }
-search.addEventListener('input',update);
-filters.forEach(b=>b.onclick=()=>{
- active=b.dataset.filter;
- filters.forEach(x=>x.classList.toggle('active',x===b));
- update();
-});
-const theme=document.getElementById('theme');
-function setTheme(t){document.body.classList.toggle('light',t==='light');theme.textContent=t==='light'?'🌙':'☀️';localStorage.setItem('gh-theme',t)}
-theme.onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
-setTheme(localStorage.getItem('gh-theme')||'dark');
+search.addEventListener("input", update);
+buttons.forEach(button => button.addEventListener("click", () => {
+  filter = button.dataset.filter;
+  buttons.forEach(item => item.classList.toggle("active", item === button));
+  update();
+}));
+
+if (localStorage.getItem("gh-theme") === "light") document.body.classList.add("light");
+document.getElementById("theme").onclick = () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("gh-theme", document.body.classList.contains("light") ? "light" : "dark");
+};
 </script>
 </body>
 </html>
