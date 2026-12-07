@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>GameHub | Gaming Network</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#00eaff;--purple:#8b5cf6;--bg:#070b14;--card:#101827}
+body{background:var(--bg);color:#f4f7ff;font-family:Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 80% 10%,#073b5066,transparent 35%),radial-gradient(circle at 10% 60%,#41166b33,transparent 35%);pointer-events:none}
+.container{max-width:1100px;width:90%;margin:auto;position:relative}
+header{height:75px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+nav a{color:#aab5c8;text-decoration:none;margin-left:22px;font-size:13px}
+nav a:hover{color:var(--cyan)}
+.hero{padding:85px 0 65px}
+.label{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,82px);line-height:1;margin:20px 0;letter-spacing:-3px}
+h1 span{color:var(--cyan);text-shadow:0 0 25px #00eaff55}
+.hero p{color:#8997ad;line-height:1.8;max-width:520px;font-size:15px}
+.button{display:inline-block;margin-top:27px;padding:14px 23px;background:var(--cyan);color:#061018;text-decoration:none;font-weight:bold;border-radius:5px;box-shadow:0 0 25px #00eaff33}
+h2{font-size:24px;margin-bottom:22px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.game{background:linear-gradient(145deg,#172438,#0d1420);border:1px solid #26364c;border-radius:12px;padding:25px;min-height:190px;transition:.25s}
+.game:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 8px 35px #00eaff15}
+.game small{color:var(--cyan);letter-spacing:2px;font-size:10px}
+.game h3{font-size:25px;margin:25px 0 10px}
+.game p{color:#8997ad;font-size:13px;line-height:1.6}
+section{margin-bottom:65px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.panel{background:var(--card);border:1px solid #26364c;border-radius:12px;padding:25px}
+.panel p{color:#8997ad;line-height:1.8;font-size:14px;margin-top:12px}
+footer{border-top:1px solid #ffffff15;padding:25px 0;color:#68758b;font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:700px){nav{display:none}.games{grid-template-columns:1fr}.about{grid-template-columns:1fr}.hero{padding:65px 0 50px}footer{gap:12px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">GAME<span>HUB</span></div>
+<nav>
+<a href="#">Главная</a>
+<a href="#games">Игры</a>
+<a href="#about">О проекте</a>
+</nav>
+</header>
+<main>
+<div class="hero">
+<div class="label">YOUR GAMING UNIVERSE</div>
+<h1>PLAY.<br><span>WIN.</span><br>REPEAT.</h1>
+<p>Твоя игровая территория. Гайды, настройки, новости и всё самое интересное из мира игр в одном месте.</p>
+<a href="#games" class="button">ИССЛЕДОВАТЬ ИГРЫ ↗</a>
+</div>
+<section id="games">
+<h2>Выбери свою игру<span style="color:var(--cyan)">.</span></h2>
+<div class="games">
+<div class="game"><small>01 / FPS</small><h3>Standoff 2</h3><p>Сенса, прицелы, тактики и полезные гайды.</p></div>
+<div class="game"><small>02 / SANDBOX</small><h3>Minecraft</h3><p>Моды, миры, секреты и интересные сборки.</p></div>
+<div class="game"><small>03 / RACING</small><h3>Car Parking</h3><p>Машины, тюнинг и игровые секреты.</p></div>
+</div>
+</section>
+<section id="about">
+<h2>Добро пожаловать в GameHub</h2>
+<div class="about">
+<div class="panel"><div class="label">GAMING COMMUNITY</div><h3 style="margin-top:14px">Больше, чем просто игры</h3><p>GameHub объединяет игроков и полезную информацию. Здесь каждый найдёт что-то интересное для себя.</p></div>
+<div class="panel"><div class="label">SYSTEM STATUS</div><h3 style="margin-top:14px;color:#5cffb1">● ONLINE</h3><p>Версия сайта: 1.0<br>Платформа: GameHub Web<br>Стиль: Cyber Interface</p></div>
+</div>
+</section>
+</main>
+<footer><span>© 2026 GAMEHUB</span><span>MADE FOR GAMERS</span></footer>
+</div>
+</body>
+</html>
