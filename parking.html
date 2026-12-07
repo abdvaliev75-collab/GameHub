@@ -3,65 +3,110 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>Car Parking 2 | GameHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameHub | Car Parking 2</title>
 <style>
-:root{--bg:#080b14;--text:#f5f7ff;--muted:#9aaac2;--glass:#ffffff0d;--border:#ffffff18;--accent:#ffb77b}
-body.light{--bg:#edf2fa;--text:#172033;--muted:#64748b;--glass:#ffffffb5;--border:#fff;--accent:#c76a20}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-image:radial-gradient(ellipse at 50% 0%,#63351e66,transparent 55%);transition:.3s}
-header{max-width:850px;margin:auto;padding:25px 20px;display:flex;justify-content:space-between;align-items:center}
-a{color:var(--accent);text-decoration:none}
-.logo{font-size:23px;font-weight:850}.logo span{color:var(--accent)}
-button{cursor:pointer}
-#theme{background:var(--glass);border:1px solid var(--border);border-radius:50%;width:43px;height:43px;font-size:18px;color:var(--text)}
-main{max-width:850px;margin:auto;padding:10px 18px 45px}
-.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(25px);border-radius:25px;box-shadow:0 12px 40px #0004}
-.back{font-size:13px;color:var(--muted)}
-.hero{text-align:center;padding:38px 20px;margin:12px 0 23px}
-.icon{font-size:58px}
-h1{font-size:35px;letter-spacing:-1.5px;margin:13px 0}
-p{color:var(--muted);font-size:14px;line-height:1.65}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:750}
-.section{font-size:20px;font-weight:800;margin:25px 2px 13px}
-.items{padding:8px 20px}
-.item{padding:17px 0;border-bottom:1px solid var(--border)}
-.item:last-child{border:0}
-.item b{font-size:15px}
-.item p{margin:6px 0 0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
+body{
+ margin:0;padding:25px 18px 110px;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ color:white;min-height:100vh;background:#080a12;overflow-x:hidden
+}
+body:before,body:after{
+ content:"";position:fixed;width:280px;height:280px;border-radius:50%;
+ filter:blur(100px);opacity:.35;z-index:-1;
+ animation:float 9s infinite alternate
+}
+body:before{background:#ff9d32;top:-100px;left:-100px}
+body:after{background:#ff315e;bottom:-100px;right:-100px;animation-delay:2s}
+@keyframes float{to{transform:translate(70px,50px) scale(1.3)}}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+a{color:inherit;text-decoration:none}
+.back,.theme,.card{
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.13);
+ backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)
+}
+.back,.theme{padding:11px 15px;border-radius:18px}
+h1{font-size:35px;margin:12px 0}
+.sub{color:#a6adbd;line-height:1.5}
+.hero{
+ padding:25px;border-radius:30px;margin:25px 0;
+ background:linear-gradient(135deg,rgba(255,150,40,.23),rgba(255,45,90,.13));
+ border:1px solid rgba(255,255,255,.15);
+ backdrop-filter:blur(25px);animation:appear .7s ease both
+}
+.hero .emoji{font-size:55px}
+.hero h2{font-size:25px;margin:12px 0}
+.section{margin:28px 0 14px;font-size:20px}
+.grid{display:grid;gap:13px}
+.card{display:block;padding:19px;border-radius:24px;transition:.25s;animation:appear .7s ease both}
+.card:active{transform:scale(.97);background:rgba(255,255,255,.15)}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 6px}
+.card p{margin:0;color:#a6adbd;font-size:14px;line-height:1.5}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+nav{
+ position:fixed;bottom:18px;left:18px;right:18px;
+ display:flex;justify-content:space-around;padding:14px;
+ border-radius:25px;background:rgba(30,32,42,.75);
+ border:1px solid rgba(255,255,255,.15);
+ backdrop-filter:blur(30px);z-index:5
+}
+nav a{font-size:13px;color:#c5cad5}
+nav a.active{color:#ffad55}
+body.light{background:#edf1f6;color:#151922}
+body.light .card,body.light .back,body.light .theme,body.light nav{background:rgba(255,255,255,.65);border-color:rgba(0,0,0,.08)}
+body.light .sub,body.light .card p{color:#606a78}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">Game<span>Hub</span></div>
- <button id="theme">☀️</button>
+<a class="back" href="index.html">‹ Назад</a>
+<button class="theme" onclick="toggleTheme()">☀️</button>
 </header>
-<main>
- <a class="back" href="index.html">← На главную</a>
- <section class="glass hero">
-  <div class="icon">🏎️</div>
-  <div class="eyebrow">GAME COLLECTION</div>
-  <h1>Car Parking 2</h1>
-  <p>Автомобили, тюнинг, открытый мир и соревнования.</p>
- </section>
 
- <div class="section">Материалы и гайды</div>
- <section class="glass items">
-  <div class="item"><b>🚘 Автомобили</b><p>Обзоры машин и их характеристики.</p></div>
-  <div class="item"><b>⚙️ Тюнинг</b><p>Двигатели, подвеска и внешний вид.</p></div>
-  <div class="item"><b>🏁 Гонки</b><p>Управление и советы для соревнований.</p></div>
-  <div class="item"><b>💰 Игровая валюта</b><p>Полезные способы заработка в игре.</p></div>
-  <div class="item"><b>🔧 Настройки</b><p>Графика, управление и производительность.</p></div>
- </section>
- <footer>GAMEHUB © 2026</footer>
-</main>
+<h1>Car Parking 2</h1>
+<p class="sub">Машины, тюнинг, гонки и открытый мир.</p>
+
+<section class="hero">
+<div class="emoji">🏎️</div>
+<h2>Твоя машина. Твои правила.</h2>
+<p class="sub">Изучай тюнинг, прокачивай автомобили и создавай собственный стиль.</p>
+</section>
+
+<h2 class="section">Полезные гайды</h2>
+<div class="grid">
+<a class="card" href="article.html?id=tuning">
+<div class="emoji">🔧</div>
+<h3>Тюнинг автомобилей</h3>
+<p>Настройка и улучшение характеристик машины.</p>
+</a>
+<a class="card" href="article.html?id=money">
+<div class="emoji">💰</div>
+<h3>Заработок денег</h3>
+<p>Полезные советы по накоплению игровой валюты.</p>
+</a>
+<a class="card" href="guides.html">
+<div class="emoji">📚</div>
+<h3>Все гайды</h3>
+<p>Открыть полную библиотеку GameHub.</p>
+</a>
+</div>
+
+<nav>
+<a href="index.html">Главная</a>
+<a href="standoff.html">SO2</a>
+<a href="minecraft.html">Minecraft</a>
+<a class="active" href="parking.html">CPM 2</a>
+</nav>
+
 <script>
-const btn=document.getElementById('theme');
-function setTheme(t){document.body.classList.toggle('light',t==='light');btn.textContent=t==='light'?'🌙':'☀️';localStorage.setItem('gh-theme',t)}
-btn.onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
-setTheme(localStorage.getItem('gh-theme')||'dark');
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ localStorage.setItem('gh-theme',document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('gh-theme')==='light')document.body.classList.add('light');
 </script>
 </body>
 </html>
