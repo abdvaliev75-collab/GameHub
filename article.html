@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameHub | Статья</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#08090d; --card:#151720; --text:#f5f5fa;
+  --muted:#9295a5; --accent:#8b7cff; --border:#292b38;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding:22px 16px 50px;
+}
+header, main { max-width:760px; margin:auto; }
+header {
+  display:flex; justify-content:space-between;
+  align-items:center; margin-bottom:28px;
+}
+.logo { font-size:21px; font-weight:800; letter-spacing:-1px; }
+.logo span { color:var(--accent); }
+button, .back {
+  border:1px solid var(--border); background:var(--card);
+  color:var(--text); border-radius:14px; padding:11px 15px;
+  text-decoration:none; font-size:14px; cursor:pointer;
+}
+.back { display:inline-block; margin-bottom:25px; }
+.category { color:var(--accent); font-size:13px; font-weight:700; }
+h1 { font-size:clamp(29px,7vw,43px); letter-spacing:-1.5px; margin:10px 0 14px; }
+.description { color:var(--muted); line-height:1.6; font-size:16px; }
+.content {
+  margin-top:28px; padding:23px; border:1px solid var(--border);
+  background:var(--card); border-radius:23px; line-height:1.75;
+}
+.content h2 { font-size:21px; margin-top:27px; }
+.content h2:first-child { margin-top:0; }
+.content p, .content li { color:#c9cad4; }
+.content li { margin:9px 0; }
+.tip {
+  border-left:3px solid var(--accent); padding:13px 16px;
+  background:#8b7cff14; border-radius:0 13px 13px 0;
+  margin:20px 0; color:#dedaff;
+}
+footer { max-width:760px; margin:30px auto 0; color:var(--muted); font-size:12px; }
+body.light {
+  color-scheme:light; --bg:#f2f3f8; --card:#fff;
+  --text:#171823; --muted:#707384; --border:#e1e2eb;
+}
+body.light .content p, body.light .content li { color:#444654; }
+body.light .tip { color:#51449c; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Game<span>Hub</span></div>
+  <button id="theme">☀️ / 🌙</button>
+</header>
+
+<main>
+  <a class="back" href="guides.html">← Все гайды</a>
+  <div class="category" id="category">GAMEHUB GUIDE</div>
+  <h1 id="title">Загрузка...</h1>
+  <p class="description" id="description"></p>
+  <article class="content" id="content"></article>
+</main>
+
+<footer>GAMEHUB · Игровая библиотека</footer>
+
+<script>
+const articles = {
+  sensitivity: {
+    category:"STANDOFF 2",
+    title:"Как настроить сенсу в Standoff 2",
+    description:"Разбираемся с чувствительностью, управлением и настройкой прицела.",
+    content:`
+      <h2>1. Начни с базовых настроек</h2>
+      <p>Не меняй сразу все параметры. Выставь комфортную чувствительность и проверь её в тренировочном режиме.</p>
+      <h2>2. Проверь управление</h2>
+      <ul><li>Расположи кнопки так, чтобы до них было удобно дотягиваться.</li><li>Настрой размер кнопок под свои привычки.</li><li>Не меняй раскладку после каждого неудачного матча.</li></ul>
+      <h2>3. Тренируйся</h2>
+      <p>Проверяй настройки на ботах и постепенно корректируй их. Универсальной сенсы для всех игроков не существует.</p>
+      <div class="tip">Совет: меняй по одному параметру за раз. Так ты поймёшь, что действительно помогает.</div>`
+  },
+  crosshair: {
+    category:"STANDOFF 2",
+    title:"Как настроить прицел",
+    description:"Настройка прицела для комфортной и понятной игры.",
+    content:`
+      <h2>1. Выбери понятный цвет</h2>
+      <p>Прицел должен хорошо выделяться на большинстве карт и не сливаться с окружением.</p>
+      <h2>2. Подбери размер</h2>
+      <p>Слишком большой прицел может закрывать противника, а слишком маленький бывает трудно заметить.</p>
+      <h2>3. Проверь в игре</h2>
+      <p>Зайди на карту, проверь видимость прицела и меняй настройки постепенно.</p>
+      <div class="tip">Главное — чтобы прицел был удобен именно тебе, а не выглядел как у популярного игрока.</div>`
+  },
+  survival: {
+    category:"MINECRAFT",
+    title:"Выживание в Minecraft",
+    description:"Что делать в первые дни нового мира.",
+    content:`
+      <h2>1. Собери основные ресурсы</h2>
+      <p>Начни с дерева, камня и еды. Сделай верстак и базовые инструменты.</p>
+      <h2>2. Найди безопасное место</h2>
+      <p>Построй небольшое укрытие и подготовь освещение вокруг него.</p>
+      <h2>3. Подготовь запас</h2>
+      <ul><li>Еда</li><li>Факелы</li><li>Каменные инструменты</li><li>Сундук для ресурсов</li></ul>
+      <div class="tip">Не спеши исследовать пещеры, пока у тебя нет еды и подходящего снаряжения.</div>`
+  },
+  house: {
+    category:"MINECRAFT",
+    title:"Как построить первый дом",
+    description:"Простой план уютного дома для начала выживания.",
+    content:`
+      <h2>1. Выбери место</h2>
+      <p>Найди ровную площадку рядом с деревьями и источником воды.</p>
+      <h2>2. Сделай основу</h2>
+      <p>Построй прямоугольное основание, оставь место для двери и окон.</p>
+      <h2>3. Добавь детали</h2>
+      <ul><li>Крышу из ступенек</li><li>Окна со стеклом</li><li>Факелы внутри</li><li>Сундуки и кровать</li></ul>
+      <div class="tip">Даже простой дом выглядит лучше, если добавить крышу, окна и небольшую террасу.</div>`
+  },
+  tuning: {
+    category:"CAR PARKING 2",
+    title:"Настройка автомобиля",
+    description:"Основы настройки машины для комфортного управления.",
+    content:`
+      <h2>1. Определи назначение</h2>
+      <p>Для дрифта, гонок и обычной езды нужны разные настройки.</p>
+      <h2>2. Меняй параметры постепенно</h2>
+      <p>Проверяй поведение машины после каждого изменения. Не стоит менять всё одновременно.</p>
+      <h2>3. Проведи тест</h2>
+      <p>Попробуй разгон, торможение и повороты на одной и той же трассе.</p>
+      <div class="tip">Сохраняй удачные настройки, чтобы можно было к ним вернуться.</div>`
+  },
+  money: {
+    category:"CAR PARKING 2",
+    title:"Как заработать деньги",
+    description:"Способы развивать игровой прогресс без доната.",
+    content:`
+      <h2>1. Выполняй доступные задания</h2>
+      <p>Проверяй ежедневные активности и награды за выполнение заданий.</p>
+      <h2>2. Не трать всё сразу</h2>
+      <p>Сначала реши, какая машина или улучшение тебе действительно нужны.</p>
+      <h2>3. Планируй покупки</h2>
+      <p>Сравнивай стоимость автомобилей и улучшений, прежде чем тратить накопленные деньги.</p>
+      <div class="tip">Терпение и планирование обычно выгоднее случайных покупок.</div>`
+  }
+};
+
+const id = new URLSearchParams(location.search).get("id");
+const article = articles[id];
+
+if (article) {
+  document.title = "GameHub | " + article.title;
+  document.getElementById("category").textContent = article.category;
+  document.getElementById("title").textContent = article.title;
+  document.getElementById("description").textContent = article.description;
+  document.getElementById("content").innerHTML = article.content;
+} else {
+  document.getElementById("title").textContent = "Статья не найдена";
+  document.getElementById("description").textContent = "Похоже, такой статьи пока нет.";
+  document.getElementById("content").innerHTML = '<p>Вернись в каталог и выбери другой гайд.</p>';
+}
+
+const savedTheme = localStorage.getItem("gh-theme");
+if (savedTheme === "light") document.body.classList.add("light");
+
+document.getElementById("theme").onclick = () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("gh-theme",
+    document.body.classList.contains("light") ? "light" : "dark");
+};
+</script>
+</body>
+</html>
